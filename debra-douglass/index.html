@@ -7,7 +7,7 @@
 <meta name="description" content="Debra Douglass, Pacific Sotheby's International Realty. South Orange County luxury — sold the right way. 42 homes closed, $1.5M average, 5.0 stars." />
 <meta property="og:title" content="Debra Douglass — South Orange County Real Estate"/>
 <meta property="og:description" content="Debra Douglass, Pacific Sotheby's International Realty. South Orange County luxury — sold the right way. 42 closed, $1.5M average, 5.0 stars."/>
-<meta property="og:image" content="https://zenskywalker1287.github.io/socal-agent-demos/debra-douglass/images/hero-baked.webp"/>
+<meta property="og:image" content="images/hero-baked.webp"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -159,7 +159,7 @@ body.loading{overflow:hidden}
   /* MOBILE hero = M2 (paper, card-as-star) */
   .hero-bg,.hero-scrim{display:none!important}
   .hero{background:var(--paper)}
-  .hero-mb{display:flex!important;flex-direction:column;height:100%;padding-top:66px}
+  .hero-mb{display:flex!important;flex-direction:column;height:100%;padding-top:92px}
   .nav-logo{background:var(--accent) url(images/headshot.webp) center/cover no-repeat;color:transparent}
   .m2top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 0;flex:none}
   .m2pfp{width:42px;height:42px;border-radius:50%;background:var(--accent) center/cover no-repeat;color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid #fff;box-shadow:0 6px 18px -6px rgba(20,16,12,.35)}
@@ -924,8 +924,10 @@ html{scroll-padding-top:92px}
   /* ---- mobile: section scroll animations everywhere ---- */
   (function(){
     if(reduce || innerWidth>760) return;
-    const slide=(sel,fromX)=>gsap.utils.toArray(sel).forEach(el=>gsap.from(el,{x:fromX,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
-    const rise=(sel)=>gsap.utils.toArray(sel).forEach(el=>gsap.from(el,{y:42,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
+    /* skip [data-reveal] elements — the CSS reveal owns them; gsap.from would capture their hidden state as the end state and they'd never appear */
+    const pick=(sel)=>gsap.utils.toArray(sel).filter(el=>!el.hasAttribute('data-reveal')&&!el.closest('[data-reveal]'));
+    const slide=(sel,fromX)=>pick(sel).forEach(el=>gsap.from(el,{x:fromX,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}}));
+    const rise=(sel)=>pick(sel).forEach(el=>gsap.from(el,{y:42,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}}));
     rise('.t-head h2, .fear-head, .proof-head h2, .proc-head, .about-text, .convert .inner h2');
     slide('.promise', -36); slide('.tchip', 28); rise('.fear-item, .step, .hood');
     rise('.about-photo'); slide('.lst-band .inner', -30);
