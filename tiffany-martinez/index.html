@@ -406,7 +406,20 @@ body.loading{overflow:hidden}
 .t-panel .home b{font-weight:700;color:var(--accent-soft)}
 .t-panel .cta{margin-top:1.3rem;display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);font-weight:600;font-size:13.5px;padding:12px 22px;border-radius:100px;cursor:pointer;transition:transform .3s}
 .t-panel .cta:hover{transform:translateY(-2px)}
-@media(max-width:760px){.t-bottom{grid-template-columns:1fr;gap:1.3rem}.t-panel{justify-self:stretch}.tools-sticky{max-height:none}}
+@media(max-width:760px){
+  .t-bottom{grid-template-columns:1fr;gap:.9rem;padding:1.2rem}
+  .t-panel{justify-self:stretch;padding:1.1rem;border-radius:18px}
+  .t-panel .note{font-size:.95rem;min-height:0}
+  .t-panel .home{font-size:12.5px;padding:7px 0}
+  .t-panel .cta{margin-top:.9rem;padding:10px 18px;font-size:12.5px}
+  .tools-sticky{max-height:none;padding:74px 12px 14px}
+  .t-top{padding:1.2rem 1.2rem 0}
+  .t-top h2{font-size:1.65rem;margin-top:.5rem}
+  .t-top .hint{display:none}
+  .t-tabs{gap:7px}
+  .t-tab{padding:9px 14px;font-size:12.5px}
+  .t-tab .s{display:none}
+}
 @media (prefers-reduced-motion:reduce){.tools-stage{height:auto}.tools-sticky{position:static;height:auto}.t-card{height:auto;max-height:none}}
 
 /* ============================ LISTINGS (big-text + curved arch-stack) ============================ */
@@ -551,12 +564,22 @@ html{scroll-padding-top:92px}
 .mm-q .step-lab{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;display:block}
 .mm-q h3{font-size:clamp(1.4rem,3vw,2.1rem);font-weight:800;letter-spacing:-.03em;margin-bottom:1.4rem}
 .mm-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mm-opts button{text-align:left;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:15px 18px;cursor:pointer;font-size:1rem;font-weight:600;transition:border-color .3s,transform .3s cubic-bezier(.16,1,.3,1)}
-.mm-opts button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.mm-opts button{position:relative;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 44px 16px 18px;cursor:pointer;font-size:1rem;font-weight:600;transition:border-color .3s,transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.mm-opts button::after{content:"→";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--accent);opacity:0;transition:opacity .3s,transform .3s}
+.mm-opts button:hover,.mm-opts button:active{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(192,137,74,.5)}
+.mm-opts button:hover::after,.mm-opts button:active::after{opacity:1;transform:translateY(-50%) translateX(2px)}
 .mm-result{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center}
 .mm-result .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}.mm-result .ph img{width:100%;height:100%;object-fit:cover}
 .mm-result h3{font-family:'Archivo Black',sans-serif;font-size:clamp(2rem,4.5vw,3rem);margin-bottom:.5rem}
-@media(max-width:760px){.rtn-grid,.mm-result{grid-template-columns:1fr;gap:1.5rem}.mm-opts{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .rtn-grid,.mm-result{grid-template-columns:1fr;gap:1.5rem}
+  .mm-opts{grid-template-columns:1fr 1fr;gap:9px}
+  .mm-opts button{padding:14px 34px 14px 14px;font-size:.92rem;border-radius:14px}
+  .mm-opts button::after{right:12px}
+  .rtn-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rtn-tabs::-webkit-scrollbar{display:none}
+  .rtn-tabs button{padding:9px 13px;font-size:12.5px;white-space:nowrap;flex:none}
+}
 
 [data-reveal]{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s}
 [data-reveal].in{opacity:1;transform:none;filter:none}
@@ -925,8 +948,25 @@ Tiffany was absolutely incredible to work with. She made the entire home-buying 
     window.addEventListener('pointerup',()=>{down=false;track.classList.remove('drag');});
     track.addEventListener('pointermove',e=>{if(!down)return;track.scrollLeft=sl-(e.pageX-sx);});
     if(reduce) return;
-    gsap.from('#bento .tile',{x:90,opacity:0,duration:.9,ease:'power3.out',stagger:.09,scrollTrigger:{trigger:'#bento',start:'top 82%',once:true}});
-    gsap.from('.zt-track .sold-card',{x:140,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#ztTrack',start:'top 88%',once:true}});
+    /* mobile: rise instead of x-slide — sideways flight reads as tiles cropping at the screen edge */
+    const mobP=innerWidth<=760;
+    gsap.from('#bento .tile',{...(mobP?{y:48}:{x:90}),opacity:0,duration:.9,ease:'power3.out',stagger:.09,scrollTrigger:{trigger:'#bento',start:'top 82%',once:true}});
+    gsap.from('.zt-track .sold-card',{...(mobP?{y:56}:{x:140}),opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'#ztTrack',start:'top 88%',once:true}});
+    /* mobile: rail auto-advances card by card (snap-friendly); touch pauses, resumes after 4s */
+    if(mobP){
+      let vis=false,paused=false,pt;
+      const pause=()=>{paused=true;clearTimeout(pt);pt=setTimeout(()=>paused=false,4000);};
+      ['pointerdown','touchstart','wheel'].forEach(ev=>track.addEventListener(ev,pause,{passive:true}));
+      new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting),{threshold:.15}).observe(track);
+      setInterval(()=>{
+        if(!vis||paused)return;
+        const card=track.querySelector('.sold-card');if(!card)return;
+        const step=card.offsetWidth+16;
+        const max=track.scrollWidth-track.clientWidth-4;
+        if(track.scrollLeft>=max)track.scrollTo({left:0,behavior:'smooth'});
+        else track.scrollBy({left:step,behavior:'smooth'});
+      },3000);
+    }
   })();
 
   /* ---- mobile: section scroll animations everywhere ---- */
